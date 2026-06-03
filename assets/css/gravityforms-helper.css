@@ -1,0 +1,523 @@
+/* ================================================================
+   GF Table Field — Front-end Styles
+   ================================================================ */
+
+.gf-table-field {
+    border-collapse: collapse;
+    width: 100%;
+    font-family: inherit;
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+.gf-table-field th,
+.gf-table-field td {
+    border: 1px solid #ddd;
+    padding: 10px 12px;
+    vertical-align: top;
+    text-align: left;
+}
+
+.gf-table-field th {
+    background: #2c3e50;
+    color: #fff;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.gf-table-field tr:nth-child(even) td { background: #f6f7f8; }
+.gf-table-field tr:hover td { background: #eef4ff; }
+
+.gf-table-field input[type="text"],
+.gf-table-field input[type="number"],
+.gf-table-field input[type="email"],
+.gf-table-field input[type="date"],
+.gf-table-field textarea,
+.gf-table-field select {
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 13px;
+    font-family: inherit;
+    box-sizing: border-box;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.gf-table-field input:focus,
+.gf-table-field textarea:focus,
+.gf-table-field select:focus {
+    outline: none;
+    border-color: #4a90d9;
+    box-shadow: 0 0 0 3px rgba(74,144,217,.15);
+}
+
+.gf-table-field label,
+.gf-table-field .gf-tf-choice {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    margin-bottom: 4px;
+}
+
+.gf-table-field .gf-tf-group-label {
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.gf-table-field .gf-tf-req { color: red; }
+
+@media (max-width: 600px) {
+    .gf-table-field,
+    .gf-table-field tbody,
+    .gf-table-field tr,
+    .gf-table-field td,
+    .gf-table-field th { display: block; width: 100%; }
+}
+
+/* ================================================================
+   GF Table Field — Visual Builder Modal Styles
+   ================================================================ */
+
+.gf-tb-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100000;
+}
+
+.gf-tb-modal-container {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+    width: 95vw;
+    max-width: 1100px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: gfTbScaleUp 0.2s ease-out;
+}
+
+@keyframes gfTbScaleUp {
+    from { transform: scale(0.95); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.gf-tb-modal-header {
+    padding: 16px 24px;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f8fafc;
+}
+
+.gf-tb-modal-header h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.gf-tb-modal-header-close {
+    border: none;
+    background: transparent;
+    color: #94a3b8;
+    font-size: 20px;
+    cursor: pointer;
+    line-height: 1;
+    padding: 4px;
+    border-radius: 4px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.gf-tb-modal-header-close:hover {
+    background: #e2e8f0;
+    color: #475569;
+}
+
+.gf-tb-modal-body {
+    padding: 24px;
+    overflow: auto;
+    flex: 1;
+    background: #f8fafc;
+}
+
+.gf-tb-modal-footer {
+    padding: 16px 24px;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    background: #f8fafc;
+}
+
+/* Visual Spreadsheet Grid */
+.gf-tb-spreadsheet-wrapper {
+    position: relative;
+    overflow: auto;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 12px;
+    box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+}
+
+.gf-tb-spreadsheet {
+    border-collapse: collapse;
+    margin: 10px auto;
+}
+
+/* Row & Column Controls and Headers */
+.gf-tb-spreadsheet td, 
+.gf-tb-spreadsheet th {
+    border: 1px solid #cbd5e1;
+    padding: 8px;
+    text-align: center;
+    vertical-align: middle;
+    position: relative;
+    min-width: 140px;
+    background: #ffffff;
+}
+
+/* Control cells */
+.gf-tb-spreadsheet td.gf-tb-ctrl-cell, 
+.gf-tb-spreadsheet th.gf-tb-ctrl-cell {
+    border: none;
+    background: transparent;
+    min-width: auto;
+    width: 32px;
+    padding: 4px;
+}
+
+/* Header index cells */
+.gf-tb-spreadsheet th.gf-tb-col-idx {
+    background: #f1f5f9;
+    color: #475569;
+    font-weight: 700;
+    font-size: 11px;
+    min-width: 140px;
+    border: 1px solid #cbd5e1;
+}
+
+.gf-tb-spreadsheet td.gf-tb-row-idx {
+    background: #f1f5f9;
+    color: #475569;
+    font-weight: 700;
+    font-size: 11px;
+    width: 32px;
+    min-width: auto;
+    border: 1px solid #cbd5e1;
+}
+
+/* Add / Delete circular buttons */
+.gf-tb-btn {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+    padding: 0;
+    outline: none;
+    line-height: 1;
+}
+
+.gf-tb-btn-add {
+    background: #ffffff;
+    border-color: #3b82f6;
+    color: #3b82f6;
+}
+
+.gf-tb-btn-add:hover {
+    background: #3b82f6;
+    color: #ffffff;
+    box-shadow: 0 4px 6px -1px rgba(59,130,246,0.3);
+    transform: scale(1.1);
+}
+
+.gf-tb-btn-delete {
+    background: #ffffff;
+    border-color: #ef4444;
+    color: #ef4444;
+}
+
+.gf-tb-btn-delete:hover {
+    background: #ef4444;
+    color: #ffffff;
+    box-shadow: 0 4px 6px -1px rgba(239,68,68,0.3);
+    transform: scale(1.1);
+}
+
+/* Cells styling inside the builder */
+.gf-tb-cell-box {
+    gap: 6px;
+    display: flex;
+    min-height: 55px;
+    flex-direction: column;
+    align-items: stretch;
+    text-align: left;
+    justify-content: space-between;
+}
+
+.gf-tb-cell-edit-btn {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #475569;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+}
+
+.gf-tb-cell-edit-btn:hover {
+    border-color: #3b82f6;
+    background: #f0f6ff;
+    color: #3b82f6;
+}
+
+.gf-tb-spreadsheet td.gf-tb-main-cell:hover {
+    background: #f1f5f9 !important;
+    border-color: #3b82f6 !important;
+    box-shadow: 0 0 0 1px #3b82f6 !important;
+    z-index: 10;
+}
+
+/* ================================================================
+   GF Table Field — Sidebar Builder Grid Styles
+   ================================================================ */
+
+
+.gf-tb-builder-wrap {
+    padding: 20px;
+    margin-top: 10px;
+    overflow-x: auto;
+    border-radius: 6px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+}
+
+.gf-tb-builder-table {
+    margin: 0;
+    width: auto;
+    border-collapse: collapse;
+}
+
+.gf-tb-builder-table th,
+.gf-tb-builder-table td {
+    border: 1px solid #d4d4d4;
+    padding: 0;
+}
+
+.gf-tb-builder-table .gf-tb-corner {
+    border: none !important;
+    background: transparent !important;
+}
+
+.gf-tb-builder-table .gf-tb-row-del-cell {
+    border: none !important;
+    background: transparent !important;
+    padding-left: 12px !important;
+    vertical-align: middle;
+}
+
+.gf-tb-builder-table .gf-tb-col-del-cell {
+    border: none !important;
+    background: transparent !important;
+    padding-top: 12px !important;
+    text-align: center;
+}
+
+.gf-tb-col-hdr {
+    background: #f1f1f1;
+    color: #555;
+    font-weight: 600;
+    font-size: 13px;
+    text-align: center;
+    padding: 6px 12px !important;
+    position: relative;
+    min-width: 140px;
+}
+
+.gf-tb-row-hdr {
+    color: #555;
+    min-width: 40px;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+    position: relative;
+    background: #f1f1f1;
+}
+
+.gf-tb-data-cell {
+    cursor: pointer;
+    position: relative;
+    background: #ffffff;
+    vertical-align: top;
+    transition: all 0.15s ease;
+}
+
+.gf-tb-data-cell:hover {
+    z-index: 10;
+    background: #f8fafc;
+    box-shadow: inset 0 0 0 1px var(--wp-admin-theme-color);
+}
+
+.gf-tb-data-cell.gf-tb-is-hdr {
+    background: #fafafa;
+}
+
+.gf-tb-cell-inner {
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.gf-tb-cell-badge {
+    width: 99%;
+    margin: 1px;
+    color: #64748b;
+    display: block;
+    font-size: 10px;
+    font-weight: 400;
+    padding: 2px 5px;
+    background: #f1f5f9;
+    align-self: flex-start;
+    box-sizing: border-box;
+}
+
+.gf-tb-cell-content {
+    padding: 5px;
+    color: #334155;
+    font-size: 12px;
+    font-weight: 400;
+    word-break: break-word;
+}
+
+.gf-tb-circle-btn {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 1px solid #aaa;
+    background: #ffffff;
+    color: #555;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 400;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+    position: absolute;
+    z-index: 20;
+    transition: all 0.2s;
+    outline: none;
+    font-family: monospace;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.gf-tb-circle-btn:hover {
+    border-color: #333;
+    color: #000;
+    background: #f8f8f8;
+    transform: scale(1.1);
+}
+
+.gf-tb-circle-btn.static {
+    position: relative;
+    display: inline-flex;
+}
+
+.gf-tb-circle-btn.add-col {
+    top: -9px;
+}
+
+.gf-tb-circle-btn.add-row {
+    left: -9px;
+}
+
+
+/* ================================================================
+   GF Lists Field — Front-end & Form Editor
+   (Overrides Gravity Forms theme reset: list-style: none on ul/ol)
+   ================================================================ */
+
+.gform_wrapper .ginput_container_lists_field .gf_custom_list_field,
+.gform-theme--framework .ginput_container_lists_field .gf_custom_list_field,
+.gforms_edit_form .ginput_container_lists_field .gf_custom_list_field,
+.form_editor_fields_container .ginput_container_lists_field .gf_custom_list_field {
+    list-style: auto;
+    list-style-position: inside;
+}
+
+
+/* ================================================================
+   GF WYSIWYG Editor Field — Front-end & Form Editor
+   ================================================================ */
+
+.ginput_container_wysiwyg_editor .gf-wysiwyg-content {
+    line-height: 1.6;
+}
+
+.ginput_container_wysiwyg_editor .gf-wysiwyg-content > :first-child {
+    margin-top: 0;
+}
+
+.ginput_container_wysiwyg_editor .gf-wysiwyg-content > :last-child {
+    margin-bottom: 0;
+}
+
+/* Inline editor in form editor sidebar */
+.gforms_edit_form .gf-wysiwyg-editor-wrap {
+    position: relative;
+    z-index: 5;
+    margin-top: -50px !important;
+}
+
+.gforms_edit_form .gf-wysiwyg-editor-wrap .wp-editor-wrap,
+.gforms_edit_form .gf-wysiwyg-editor-wrap textarea {
+    width: 100%;
+    max-width: 100%;
+}
+
+.gforms_edit_form .gf-wysiwyg-editor-wrap .wp-editor-tabs {
+    display: block;
+}
+
+.gforms_edit_form .gf-wysiwyg-editor-wrap .wp-switch-editor {
+    display: inline-block;
+}
+
+.gforms_edit_form .gf-wysiwyg-editor-wrap .wp-editor-container {
+    border: 1px solid #c3c4c7;
+}
+
+.gforms_edit_form .gf-wysiwyg-editor-wrap .wp-editor-container .wp-editor-tools {
+    display: none !important;
+}
+
+.gforms_edit_form .wysiwyg_content_settings textarea.gf-wysiwyg-content-editor {
+    width: 100%;
+    min-height: 280px;
+}
